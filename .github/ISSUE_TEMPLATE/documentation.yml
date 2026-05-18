@@ -35,7 +35,7 @@ body:
         - Missing information
         - Unclear explanation
         - Broken link or example
-        - OpenAPI / schema mismatch
+        - Schema mismatch
         - Other
     validations:
       required: true

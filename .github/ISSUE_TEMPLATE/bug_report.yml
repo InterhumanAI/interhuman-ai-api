@@ -53,7 +53,7 @@ body:
       label: Endpoint / product area
       options:
         - POST /v1/upload/analyze
-        - WebSocket wss://api.interhuman.ai/v1/stream/analyze
+        - WSS /v1/stream/analyze
         - Platform (keys, billing, playground)
         - Agent Skills — interhuman-post-processing
         - Agent Skills — interhuman-stream-analyze
@@ -115,19 +115,6 @@ body:
       label: Error response / logs
       description: Paste redacted JSON error body or relevant logs
       render: json
-    validations:
-      required: false
-
-  - type: dropdown
-    id: integration
-    attributes:
-      label: How are you calling the API?
-      options:
-        - curl / HTTP client
-        - Official or community SDK
-        - Interhuman platform / playground
-        - Agent Skill (npx skills)
-        - Other
     validations:
       required: false
 
