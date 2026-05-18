@@ -1,0 +1,116 @@
+name: Signal feedback (Inter-1)
+description: Report unexpected, missing, or incorrect social signal detections
+title: "[SIGNAL] "
+labels:
+  - signal-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for feedback on **Inter-1** signal detection quality (false positives, missed signals, rationale quality).
+
+        See [Social signals](https://docs.interhuman.ai/explanations/social-signals) for reference.
+
+        **Do not** upload video with identifiable people. Describe observable cues in text instead.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I searched existing signal feedback issues
+          required: true
+        - label: I am not including raw video or audio in this issue
+          required: true
+
+  - type: dropdown
+    id: signal
+    attributes:
+      label: Signal type
+      description: Which signal is affected?
+      options:
+        - Agreement
+        - Confidence
+        - Confusion
+        - Disagreement
+        - Frustration
+        - Hesitation
+        - Interest
+        - Skepticism
+        - Stress
+        - Uncertainty
+        - Engagement state
+        - Multiple signals
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Feedback type
+      options:
+        - False positive (signal detected but should not be)
+        - False negative (signal missed)
+        - Wrong time range
+        - Rationale does not match observable cues
+        - Confidence / probability seems wrong
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: time_range
+    attributes:
+      label: Time range in video (seconds)
+      placeholder: "30.0 – 40.0"
+    validations:
+      required: false
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: What was observable in the video?
+      description: Describe relevant facial, vocal, and textual cues (no PII)
+      placeholder: |
+        Speaker said "I don't know", furrowed brows, open palms around 32s...
+    validations:
+      required: true
+
+  - type: textarea
+    id: api_output
+    attributes:
+      label: What did the API return?
+      description: Paste the relevant signal JSON (redact any sensitive content)
+      render: json
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have been detected instead?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: context
+    attributes:
+      label: Video context
+      options:
+        - Single speaker
+        - Multiple speakers
+        - Non-English language
+        - Low light / poor audio
+        - Screen recording / virtual meeting
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: correlation_id from the analyze response, if available
+    validations:
+      required: false

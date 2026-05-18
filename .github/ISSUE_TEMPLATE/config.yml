@@ -1,0 +1,20 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docs.interhuman.ai/getting-started/introduction
+    about: Guides, API reference, and quickstarts
+  - name: Get an API key
+    url: https://docs.interhuman.ai/how-to/get-api-key
+    about: Create an account and generate API keys on the platform
+  - name: Discord community
+    url: https://discord.gg/Unb76E64Ct
+    about: Ask questions and connect with other builders
+  - name: Community forum
+    url: https://community.interhuman.ai/
+    about: Discussions and integration help
+  - name: Error handling reference
+    url: https://docs.interhuman.ai/api-reference/error-handling
+    about: Error IDs, correlation IDs, and troubleshooting
+  - name: Email support
+    url: mailto:support@interhuman.ai
+    about: Account issues or sensitive reproduction details (include error_id and correlation_id)

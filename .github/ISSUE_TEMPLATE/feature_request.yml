@@ -1,0 +1,88 @@
+name: Feature Request
+description: Suggest a new API capability, response field, or product enhancement
+title: "[FEATURE] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement. Help us understand your use case below.
+
+        Search [existing requests](https://github.com/InterhumanAI/interhuman-ai-api/issues?q=is%3Aissue+label%3Aenhancement) before submitting.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I searched existing issues and this has not been requested yet
+          required: true
+        - label: This is a single feature request
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What are you building, and what limitation are you hitting?
+      placeholder: |
+        We are building a sales coaching app. Today we cannot...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should the API or response behave?
+      placeholder: |
+        Add an optional field on the upload response that...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you have tried
+    validations:
+      required: false
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Upload & analyze API
+        - WebSocket / realtime API
+        - Social signals (new or existing)
+        - Conversation quality (CQI)
+        - Engagement state
+        - Authentication / API keys
+        - Rate limits / quotas / billing
+        - SDKs and developer tooling
+        - Agent Skills
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority for your project
+      options:
+        - Critical — blocking production
+        - High — significant impact
+        - Medium — would help soon
+        - Low — nice to have
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+    validations:
+      required: false

@@ -1,0 +1,65 @@
+name: Documentation
+description: Report incorrect, missing, or unclear documentation on docs.interhuman.ai
+title: "[DOCS] "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Documentation lives at [docs.interhuman.ai](https://docs.interhuman.ai). Use this template for gaps or errors in the public docs.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I searched existing documentation issues
+          required: true
+
+  - type: input
+    id: doc_url
+    attributes:
+      label: Documentation URL
+      description: Link to the page or section
+      placeholder: https://docs.interhuman.ai/getting-started/video-upload-quickstart
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Incorrect information
+        - Missing information
+        - Unclear explanation
+        - Broken link or example
+        - OpenAPI / schema mismatch
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong or missing?
+      placeholder: |
+        The quickstart says include[] accepts X, but the API returns...
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: How should the docs read instead?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+    validations:
+      required: false

@@ -1,0 +1,140 @@
+name: Bug Report
+description: Report unexpected API behavior, errors, or integration issues
+title: "[BUG] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill out the sections below so we can investigate.
+
+        Before submitting:
+        - Search [existing issues](https://github.com/InterhumanAI/interhuman-ai-api/issues?q=is%3Aissue+label%3Abug)
+        - Check the [error handling docs](https://docs.interhuman.ai/api-reference/error-handling) for your `error_id`
+        - Do **not** include API keys or identifiable video in this issue
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate
+          required: true
+        - label: This report describes a single bug (not multiple unrelated issues)
+          required: true
+        - label: I removed API keys and other secrets from logs and snippets
+          required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior
+      placeholder: |
+        When I call POST /v1/upload/analyze with a valid MP4, the response returns
+        ih1001 and no signals array...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Describe the correct or documented behavior
+      placeholder: |
+        I expected a 200 response with signals and engagement_state per the docs...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: endpoint
+    attributes:
+      label: Endpoint / product area
+      options:
+        - POST /v1/upload/analyze
+        - WebSocket wss://api.interhuman.ai/v1/stream/analyze
+        - Platform (keys, billing, playground)
+        - Agent Skills — interhuman-post-processing
+        - Agent Skills — interhuman-stream-analyze
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: input
+    id: error_id
+    attributes:
+      label: error_id
+      description: From the API error response (e.g. ih3001). See error handling docs.
+      placeholder: ih3001
+    validations:
+      required: false
+
+  - type: input
+    id: correlation_id
+    attributes:
+      label: correlation_id
+      description: From the API error response — helps us trace the request
+      placeholder: f47ac10b-58cc-4372-a567-0e02b2c3d479
+    validations:
+      required: false
+
+  - type: input
+    id: http_status
+    attributes:
+      label: HTTP status code
+      placeholder: "429"
+    validations:
+      required: false
+
+  - type: input
+    id: timestamp
+    attributes:
+      label: Approximate request time
+      description: Date, time, and timezone when the issue occurred
+      placeholder: 2026-05-18 14:32 UTC
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, curl command, or minimal code (redact secrets)
+      render: shell
+      placeholder: |
+        1. export API_KEY="***"
+        2. curl -X POST "https://api.interhuman.ai/v1/upload/analyze" ...
+        3. Observe error response...
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_output
+    attributes:
+      label: Error response / logs
+      description: Paste redacted JSON error body or relevant logs
+      render: json
+    validations:
+      required: false
+
+  - type: dropdown
+    id: integration
+    attributes:
+      label: How are you calling the API?
+      options:
+        - curl / HTTP client
+        - Official or community SDK
+        - Interhuman platform / playground
+        - Agent Skill (npx skills)
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: File format, duration, include[] flags, rate limits, etc.
+    validations:
+      required: false
