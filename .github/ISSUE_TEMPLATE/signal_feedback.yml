@@ -1,4 +1,4 @@
-name: Signal feedback (Inter-1)
+name: Signal feedback (Inter-2 models)
 description: Report unexpected, missing, or incorrect social signal detections
 title: "[SIGNAL] "
 labels:
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this template for feedback on **Inter-1** signal detection quality (false positives, missed signals, rationale quality).
+        Use this template for feedback on signal detection quality from the **Inter-2** models: Inter-2, Inter-2 Audio and Inter-2 Deep (false positives, missed signals, rationale quality).
 
         See [Social signals](https://docs.interhuman.ai/explanations/social-signals) for reference.
 
@@ -22,6 +22,19 @@ body:
           required: true
         - label: I am not including raw video or audio in this issue
           required: true
+
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      description: Which model produced the result?
+      options:
+        - Inter-2
+        - Inter-2 Audio
+        - Inter-2 Deep
+        - Not sure
+    validations:
+      required: true
 
   - type: dropdown
     id: signal
@@ -62,7 +75,7 @@ body:
   - type: input
     id: time_range
     attributes:
-      label: Time range in video (seconds)
+      label: Time range in recording (seconds)
       placeholder: "30.0 – 40.0"
     validations:
       required: false
@@ -70,7 +83,7 @@ body:
   - type: textarea
     id: observed
     attributes:
-      label: What was observable in the video?
+      label: What was observable in the recording?
       description: Describe relevant facial, vocal, and textual cues (no PII)
       placeholder: |
         Speaker said "I don't know", furrowed brows, open palms around 32s...
@@ -98,6 +111,7 @@ body:
     attributes:
       label: Video context
       options:
+        - Audio-only recording
         - Single speaker
         - Multiple speakers
         - Non-English language
@@ -111,6 +125,6 @@ body:
     id: additional
     attributes:
       label: Additional context
-      description: correlation_id from the analyze response, if available
+      description: job_id or correlation_id from the response, if available
     validations:
       required: false

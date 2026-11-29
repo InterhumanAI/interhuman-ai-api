@@ -54,14 +54,14 @@ body:
     attributes:
       label: Category
       options:
-        - Upload & analyze API
-        - WebSocket / realtime API
+        - Upload analyze & jobs API
+        - Stream analyze (WebSocket) API
         - Social signals (new or existing)
         - Conversation quality (CQI)
         - Engagement state
-        - Authentication / API keys
+        - Authentication (API keys, client tokens)
         - Rate limits / quotas / billing
-        - SDKs and developer tooling
+        - SDKs (@interhumanai/sdk, interhumanai) and developer tooling
         - Agent Skills
         - Documentation
         - Other

@@ -32,8 +32,8 @@ body:
       label: What happened?
       description: Describe the unexpected behavior
       placeholder: |
-        When I call POST /v1/upload/analyze with a valid MP4, the response returns
-        ih1001 and no signals array...
+        When I call POST /v2/upload/analyze with a valid MP4, the job finishes
+        but GET /v2/upload/jobs/{job_id} returns no signals array...
     validations:
       required: true
 
@@ -52,14 +52,30 @@ body:
     attributes:
       label: Endpoint / product area
       options:
-        - POST /v1/upload/analyze
-        - WSS /v1/stream/analyze
+        - POST /v2/upload/analyze
+        - GET /v2/upload/jobs/{job_id}
+        - WS /v2/stream/analyze
+        - Client tokens
+        - SDK — @interhumanai/sdk (TypeScript)
+        - SDK — interhumanai (Python)
         - Platform (keys, billing, playground)
         - Agent Skills — interhuman-post-processing
         - Agent Skills — interhuman-stream-analyze
         - Other / not sure
     validations:
       required: true
+
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      options:
+        - Inter-2
+        - Inter-2 Audio
+        - Inter-2 Deep
+        - Not applicable / not sure
+    validations:
+      required: false
 
   - type: input
     id: error_id
@@ -104,7 +120,7 @@ body:
       render: shell
       placeholder: |
         1. export API_KEY="***"
-        2. curl -X POST "https://api.interhuman.ai/v1/upload/analyze" ...
+        2. curl -X POST "https://api.interhuman.ai/v2/upload/analyze" ...
         3. Observe error response...
     validations:
       required: true
@@ -122,6 +138,6 @@ body:
     id: additional
     attributes:
       label: Additional context
-      description: File format, duration, include[] flags, rate limits, etc.
+      description: File format, duration, include[] flags, SDK version, rate limits, etc.
     validations:
       required: false

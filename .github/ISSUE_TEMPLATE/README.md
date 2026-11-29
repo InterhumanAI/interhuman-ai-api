@@ -7,7 +7,7 @@ Structured GitHub issue forms for the Interhuman Signals API. Blank issues are d
 | Bug Report | [`bug_report.yml`](./bug_report.yml) | API errors, unexpected responses, integration failures |
 | Feature Request | [`feature_request.yml`](./feature_request.yml) | New endpoints, fields, or capabilities |
 | Documentation | [`documentation.yml`](./documentation.yml) | Errors or gaps on [docs.interhuman.ai](https://docs.interhuman.ai) |
-| Signal feedback (Inter-1) | [`signal_feedback.yml`](./signal_feedback.yml) | False positives/negatives, rationale quality |
+| Signal feedback (Inter-2 models) | [`signal_feedback.yml`](./signal_feedback.yml) | False positives/negatives, rationale quality |
 
 ## Open an issue
 
