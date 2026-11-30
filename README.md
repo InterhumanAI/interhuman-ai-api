@@ -20,11 +20,11 @@ The Inter-2 models power applications that respond to _how_ people communicate, 
 
 Three models are available:
 
-- **Inter-2** (`inter-2`) reads video: face, voice, and words together.
+- **Inter-2** (`inter-2`) reads video: picture and sound together.
 - **Inter-2 Audio** (`inter-2-audio`) reads audio-only recordings.
 - **Inter-2 Deep** (`inter-2-deep`) reads video like Inter-2 and adds its reasoning for every window. It runs on upload jobs only.
 
-Submit a recording with `POST /v2/upload/analyze` and fetch the result from `GET /v2/upload/jobs/{job_id}`, or stream segments over `WS /v2/stream/analyze`. Either way you receive structured `signals`, `engagement_state`, and optional `conversation_quality` outputs your application can act on.
+Submit a recording with `POST /v2/upload/analyze` and fetch the result from `GET /v2/upload/jobs/{job_id}`, or send one continuous WebM or fragmented-MP4 stream over `WS /v2/stream/analyze`. Results come in fixed-length windows, each with its detected `signals` and an `engagement_status`, plus optional `conversation_quality`, so your application can act on them.
 
 Authenticate server-side with an API key (`Authorization: Bearer`). In browsers and other clients that can't hold a secret, use short-lived [client tokens](https://docs.interhuman.ai/api-reference/client-tokens). See [Authentication](https://docs.interhuman.ai/api-reference/authentication).
 

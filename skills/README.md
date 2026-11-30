@@ -51,8 +51,8 @@ npx skills add InterhumanAI/skills -g -a cursor -y
 
 | Skill | Description |
 |-------|-------------|
-| `interhuman-post-processing` | Analyze a pre-recorded file with the v2 upload job: `POST /v2/upload/analyze`, then `GET /v2/upload/jobs/{job_id}` |
-| `interhuman-stream-analyze` | Analyze live or chunked video over the v2 WebSocket `wss://api.interhuman.ai/v2/stream/analyze` |
+| `interhuman-post-processing` | Analyze a pre-recorded video (with audio) using Inter-2 and the v2 upload job: `POST /v2/upload/analyze`, then `GET /v2/upload/jobs/{job_id}` |
+| `interhuman-stream-analyze` | Analyze live video using Inter-2 over the v2 WebSocket `wss://api.interhuman.ai/v2/stream/analyze` |
 
 Both skills prefer the first-party SDKs, [`@interhumanai/sdk`](https://docs.interhuman.ai/sdk-reference/typescript-sdk) (TypeScript) and [`interhumanai`](https://docs.interhuman.ai/sdk-reference/python-sdk) (Python), and return the API's JSON without modification.
 
@@ -75,8 +75,8 @@ Keep API keys on the server. For browser clients, mint a short-lived [client tok
 
 - `POST /v2/upload/analyze` with `multipart/form-data` and required field `file`; it returns a job
 - Poll `GET /v2/upload/jobs/{job_id}` until the job finishes
-- Choose a model: `inter-2` (video), `inter-2-audio` (audio-only) or `inter-2-deep` (video, with reasoning per window; upload jobs only)
-- Results include `signals` and `engagement_state`, plus `conversation_quality` when requested
+- The skills use `inter-2`. The API also offers `inter-2-audio` (audio-only) and `inter-2-deep` (video, with reasoning per window; upload jobs only)
+- The completed job's `result` holds `duration_seconds`, `window_seconds` and `windows[]`, each window with its `signals` and `engagement_status`; a whole-file `signals` list and `conversation_quality` are included when requested via `include[]`
 - Full reference: [Upload analyze](https://docs.interhuman.ai/api-reference/upload-analyze) and [Upload jobs](https://docs.interhuman.ai/api-reference/upload-jobs)
 
 ### Stream analyze essentials

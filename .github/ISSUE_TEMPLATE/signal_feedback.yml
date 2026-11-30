@@ -109,7 +109,7 @@ body:
   - type: dropdown
     id: context
     attributes:
-      label: Video context
+      label: Recording context
       options:
         - Audio-only recording
         - Single speaker

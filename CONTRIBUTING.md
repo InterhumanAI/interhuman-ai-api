@@ -36,7 +36,7 @@ Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`
 - **Model** (Inter-2, Inter-2 Audio, or Inter-2 Deep)
 - **Signal type** (e.g. frustration, hesitation) and time range in the recording
 - **Why the detection seems wrong** — reference observable cues when possible
-- **Video context** — language, number of speakers, setting (do not upload identifiable footage in public issues)
+- **Recording context** — language, number of speakers, setting (do not upload identifiable footage in public issues)
 
 ### Feature requests
 
@@ -46,7 +46,7 @@ Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`
 
 ## What not to include
 
-- API keys, `key_secret`, client tokens, or other bearer tokens
+- API keys, client tokens, or other bearer tokens
 - Full video files or audio containing identifiable individuals
 - Customer PII or internal production payloads
 
