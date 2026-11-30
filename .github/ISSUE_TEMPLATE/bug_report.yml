@@ -43,7 +43,7 @@ body:
       label: What did you expect?
       description: Describe the correct or documented behavior
       placeholder: |
-        I expected a 200 response with signals and engagement_state per the docs...
+        I expected the job to reach completed with windows[] holding signals and engagement_status per the docs...
     validations:
       required: true
 
