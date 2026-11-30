@@ -75,9 +75,9 @@ Keep API keys on the server. For browser clients, mint a short-lived [client tok
 
 - `POST /v2/upload/analyze` with `multipart/form-data` and required field `file`; it returns a job
 - Poll `GET /v2/upload/jobs/{job_id}` until the job finishes
-- Choose a model: Inter-2 (video), Inter-2 Audio (audio-only) or Inter-2 Deep
+- Choose a model: `inter-2` (video), `inter-2-audio` (audio-only) or `inter-2-deep` (video, with reasoning per window; upload jobs only)
 - Results include `signals` and `engagement_state`, plus `conversation_quality` when requested
-- Full reference: [Upload analyze](https://docs.interhuman.ai/api-reference/upload-analyze-v2) and [Upload jobs](https://docs.interhuman.ai/api-reference/upload-jobs-v2)
+- Full reference: [Upload analyze](https://docs.interhuman.ai/api-reference/upload-analyze) and [Upload jobs](https://docs.interhuman.ai/api-reference/upload-jobs)
 
 ### Stream analyze essentials
 
@@ -85,7 +85,7 @@ Keep API keys on the server. For browser clients, mint a short-lived [client tok
 - Auth: `Authorization: Bearer YOUR_API_KEY`, or the `access_token` subprotocol where headers can't be set
 - With the SDKs, select the v2 API version explicitly
 - Stream errors use the same `error_id` / `correlation_id` format. See [error handling](https://docs.interhuman.ai/api-reference/error-handling)
-- Full reference: [Stream analyze](https://docs.interhuman.ai/api-reference/stream-analyze-v2)
+- Full reference: [Stream analyze](https://docs.interhuman.ai/api-reference/stream-analyze)
 
 ## Issues
 

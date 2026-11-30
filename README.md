@@ -20,9 +20,9 @@ The Inter-2 models power applications that respond to _how_ people communicate, 
 
 Three models are available:
 
-- **Inter-2** reads video: face, voice, and words together.
-- **Inter-2 Audio** reads audio-only recordings.
-- **Inter-2 Deep** gives a deeper analysis of uploaded recordings.
+- **Inter-2** (`inter-2`) reads video: face, voice, and words together.
+- **Inter-2 Audio** (`inter-2-audio`) reads audio-only recordings.
+- **Inter-2 Deep** (`inter-2-deep`) reads video like Inter-2 and adds its reasoning for every window. It runs on upload jobs only.
 
 Submit a recording with `POST /v2/upload/analyze` and fetch the result from `GET /v2/upload/jobs/{job_id}`, or stream segments over `WS /v2/stream/analyze`. Either way you receive structured `signals`, `engagement_state`, and optional `conversation_quality` outputs your application can act on.
 

@@ -24,7 +24,7 @@ Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`
 ### API bugs
 
 - **Endpoint** (e.g. `POST /v2/upload/analyze`, `GET /v2/upload/jobs/{job_id}`, `WS /v2/stream/analyze`)
-- **Model** (`inter-2`, `inter-2-audio`, or Inter-2 Deep) and **SDK and version** (`@interhumanai/sdk`, `interhumanai`), if used
+- **Model** (`inter-2`, `inter-2-audio`, or `inter-2-deep`) and **SDK and version** (`@interhumanai/sdk`, `interhumanai`), if used
 - **Expected vs actual behavior**
 - **`error_id` and `correlation_id`** from error responses ([error handling](https://docs.interhuman.ai/api-reference/error-handling))
 - **Approximate timestamp and timezone** of the request
