@@ -26,7 +26,8 @@ This repository is the **public issue tracker** for the Interhuman Signals API �
 | Error handling | https://docs.interhuman.ai/api-reference/error-handling |
 | TypeScript SDK | https://docs.interhuman.ai/sdk-reference/typescript-sdk |
 | Python SDK | https://docs.interhuman.ai/sdk-reference/python-sdk |
-| OpenAPI | https://docs.interhuman.ai/api-reference/openapi.yaml |
+| OpenAPI (upload) | https://docs.interhuman.ai/api-reference/openapi.yaml |
+| AsyncAPI (stream) | https://docs.interhuman.ai/api-reference/asyncapi.yaml |
 | Agent skills | https://github.com/InterhumanAI/skills |
 | Support | support@interhuman.ai |
 
@@ -34,7 +35,7 @@ This repository is the **public issue tracker** for the Interhuman Signals API �
 
 Three Inter-2 models are available:
 
-- **Inter-2** (`inter-2`) reads video: picture and sound together. It is the default.
+- **Inter-2** (`inter-2`) reads video: picture and sound together. It is the default on the stream; upload requests must name a model.
 - **Inter-2 Audio** (`inter-2-audio`) reads audio-only recordings.
 - **Inter-2 Deep** (`inter-2-deep`) reads video like Inter-2 and adds its reasoning for every window. It runs on upload jobs only, not on the stream.
 
@@ -62,15 +63,15 @@ HTTP errors carry these fields:
 }
 ```
 
-On the stream, errors arrive as an `error` envelope with the code in `data.code` and the session's `correlation_id`. A credential that fails at connect is refused before the WebSocket opens, with HTTP `403` on the upgrade and no error envelope.
+On the stream, errors arrive as an `error` envelope with the code in `data.code` and the session's `correlation_id`. A credential that fails at connect is refused before the WebSocket opens, with HTTP `403` on the upgrade and no error envelope. A missing scope (`ih2003`) is refused after the handshake, with an error envelope and close code `4003`. A client that authenticates with the `access_token` subprotocol may see only close code `1006` or a transport error.
 
-Always ask for `error_id`, `correlation_id`, endpoint, model, and timestamp when helping debug. For a failed upload job, ask for the `job_id` and the job's `error`. Never ask users to paste API keys or client tokens in public issues.
+Always ask for `error_id`, `correlation_id`, endpoint, model, and timestamp when helping debug. For a failed upload job, ask for the `job_id` and the job's `error`. An `inter-2-deep` job can complete while one of its sections (such as `result.transcript`) has `status: "failed"` with its own `error`, so ask about each section the user requested. Never ask users to paste API keys or client tokens in public issues.
 
 ## Primary endpoints
 
-**Upload:** `POST /v2/upload/analyze` — multipart `file`, `model`, optional `include[]`. It answers `202` with a job. Read the job with `GET /v2/upload/jobs/{job_id}` until its `status` is `completed` or `failed`. A completed job's `result` holds `windows[]`, each with its `signals` and `engagement_status`, plus `conversation_quality` when requested.
+**Upload:** `POST /v2/upload/analyze` — multipart `file`, `model`, optional `include[]`. It answers `202` with a job (or `200` with the finished job when `wait_seconds` is set). Read the job with `GET /v2/upload/jobs/{job_id}` until its `status` is `completed` or `failed`. A completed job's `result` holds `windows[]`, each with its `signals` and `engagement_status`, plus a whole-file `signals` list and `conversation_quality` when requested via `include[]`.
 
-**Stream:** `WS /v2/stream/analyze` (`wss://api.interhuman.ai/v2/stream/analyze`) — one continuous WebM or fragmented-MP4 stream, optional JSON session config (for example `model`). Server emits envelopes such as `session.ready`, `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `session.ended`, and `error`. Stream session errors include `ih6003`–`ih6006`; see error handling for the full list.
+**Stream:** `WS /v2/stream/analyze` (`wss://api.interhuman.ai/v2/stream/analyze`) — one continuous WebM or fragmented-MP4 stream (or raw PCM for `inter-2-audio` once the session config declares `audio_format`). Name the model with the `model` query parameter or in a JSON session config sent before the first media frame. Server emits envelopes such as `session.ready`, `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `session.ended`, and `error`. Stream session errors use `ih6001`–`ih6011`; see error handling for each.
 
 > **Note:** V1 upload and stream are deprecated and retire on 2027-01-31. Point users still on them to [Migrate to v2](https://docs.interhuman.ai/api-reference/migrate-v1-to-v2).
 
