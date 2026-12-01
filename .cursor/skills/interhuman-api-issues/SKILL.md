@@ -18,10 +18,25 @@ This repository is the **public issue tracker** for the Interhuman Signals API �
 | Introduction | https://docs.interhuman.ai/getting-started/introduction |
 | Upload quickstart | https://docs.interhuman.ai/getting-started/video-upload-quickstart |
 | API overview | https://docs.interhuman.ai/api-reference/overview |
+| Upload analyze | https://docs.interhuman.ai/api-reference/upload-analyze |
+| Upload jobs | https://docs.interhuman.ai/api-reference/upload-jobs |
+| Stream analyze | https://docs.interhuman.ai/api-reference/stream-analyze |
+| Authentication | https://docs.interhuman.ai/api-reference/authentication |
+| Client tokens | https://docs.interhuman.ai/api-reference/client-tokens |
 | Error handling | https://docs.interhuman.ai/api-reference/error-handling |
-| OpenAPI | https://docs.interhuman.ai/openapi.json |
+| TypeScript SDK | https://docs.interhuman.ai/sdk-reference/typescript-sdk |
+| Python SDK | https://docs.interhuman.ai/sdk-reference/python-sdk |
+| OpenAPI | https://docs.interhuman.ai/api-reference/openapi.yaml |
 | Agent skills | https://github.com/InterhumanAI/skills |
 | Support | support@interhuman.ai |
+
+## Models
+
+Three Inter-2 models are available:
+
+- **Inter-2** (`inter-2`) reads video: picture and sound together. It is the default.
+- **Inter-2 Audio** (`inter-2-audio`) reads audio-only recordings.
+- **Inter-2 Deep** (`inter-2-deep`) reads video like Inter-2 and adds its reasoning for every window. It runs on upload jobs only, not on the stream.
 
 ## Issue templates
 
@@ -30,35 +45,43 @@ Direct users to the right GitHub template:
 - **Bug** — API errors, unexpected responses, integration failures
 - **Feature** — new endpoints, fields, or capabilities
 - **Documentation** — docs.interhuman.ai corrections
-- **Signal feedback** — Inter-1 detection quality (no video uploads in issues)
+- **Signal feedback** — detection quality from the Inter-2 models (no video uploads in issues)
+
+The Bug and Signal feedback templates ask which model was used: Inter-2, Inter-2 Audio or Inter-2 Deep. Ask the user for it, and for the SDK and its version if they used one.
 
 ## Error responses
 
-Structured errors include:
+HTTP errors carry these fields:
 
 ```json
 {
-  "error_id": "ih2001",
-  "correlation_id": "uuid",
-  "link": "https://docs.interhuman.ai/api-reference/error-handling#...",
+  "error_id": "ih2002",
+  "correlation_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "link": "https://docs.interhuman.ai/api-reference/error-handling#ih2002-missing-credentials",
   "message": "Human-readable explanation"
 }
 ```
 
-Always ask for `error_id`, `correlation_id`, endpoint, and timestamp when helping debug. Never ask users to paste API keys in public issues.
+On the stream, errors arrive as an `error` envelope with the code in `data.code` and the session's `correlation_id`. A credential that fails at connect is refused before the WebSocket opens, with HTTP `403` on the upgrade and no error envelope.
+
+Always ask for `error_id`, `correlation_id`, endpoint, model, and timestamp when helping debug. For a failed upload job, ask for the `job_id` and the job's `error`. Never ask users to paste API keys or client tokens in public issues.
 
 ## Primary endpoints
 
-**Upload:** `POST /v1/upload/analyze` — multipart `file`, optional `include[]` for conversation quality. Response includes `signals`, `engagement_state`, and optional `conversation_quality`.
+**Upload:** `POST /v2/upload/analyze` — multipart `file`, `model`, optional `include[]`. It answers `202` with a job. Read the job with `GET /v2/upload/jobs/{job_id}` until its `status` is `completed` or `failed`. A completed job's `result` holds `windows[]`, each with its `signals` and `engagement_status`, plus `conversation_quality` when requested.
 
-**Stream:** `wss://api.interhuman.ai/v1/stream/analyze` — binary video segments (min 3s, max 32 MB each), optional JSON session config. Server emits envelopes such as `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `error`. Realtime errors use `ih6001`–`ih6006` codes.
+**Stream:** `WS /v2/stream/analyze` (`wss://api.interhuman.ai/v2/stream/analyze`) — one continuous WebM or fragmented-MP4 stream, optional JSON session config (for example `model`). Server emits envelopes such as `session.ready`, `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `session.ended`, and `error`. Stream session errors include `ih6003`–`ih6006`; see error handling for the full list.
+
+> **Note:** V1 upload and stream are deprecated and retire on 2027-01-31. Point users still on them to [Migrate to v2](https://docs.interhuman.ai/api-reference/migrate-v1-to-v2).
 
 ## Agent skills
 
 Skills live in [InterhumanAI/skills](https://github.com/InterhumanAI/skills):
 
-- `interhuman-post-processing` — upload analyze
-- `interhuman-stream-analyze` — WebSocket stream analyze
+- `interhuman-post-processing` — v2 upload job (`POST /v2/upload/analyze`, then `GET /v2/upload/jobs/{job_id}`)
+- `interhuman-stream-analyze` — v2 WebSocket stream (`WS /v2/stream/analyze`)
+
+Both prefer the first-party SDKs, `@interhumanai/sdk` (TypeScript) and `interhumanai` (Python).
 
 ```bash
 npx skills add InterhumanAI/skills --skill interhuman-stream-analyze
