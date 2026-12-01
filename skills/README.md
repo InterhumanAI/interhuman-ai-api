@@ -51,16 +51,16 @@ npx skills add InterhumanAI/skills -g -a cursor -y
 
 | Skill | Description |
 |-------|-------------|
-| `interhuman-post-processing` | Analyze pre-recorded video files via `POST /v1/upload/analyze` |
-| `interhuman-stream-analyze` | Analyze live or chunked video via WebSocket `wss://api.interhuman.ai/v1/stream/analyze` |
+| `interhuman-post-processing` | Analyze a pre-recorded video (with audio) using Inter-2 and the v2 upload job: `POST /v2/upload/analyze`, then `GET /v2/upload/jobs/{job_id}` |
+| `interhuman-stream-analyze` | Analyze live video using Inter-2 over the v2 WebSocket `wss://api.interhuman.ai/v2/stream/analyze` |
 
-All skills are strict wrappers that return raw JSON from the Interhuman API.
+Both skills prefer the first-party SDKs, [`@interhumanai/sdk`](https://docs.interhuman.ai/sdk-reference/typescript-sdk) (TypeScript) and [`interhumanai`](https://docs.interhuman.ai/sdk-reference/python-sdk) (Python), and return the API's JSON without modification.
 
 ## Recommended workflow
 
 1. Set your API key: `export API_KEY="YOUR_API_KEY"`
 2. Use `interhuman-post-processing` for uploaded video files.
-3. Use `interhuman-stream-analyze` for realtime or segmented stream analysis.
+3. Use `interhuman-stream-analyze` for live or segmented stream analysis.
 4. Parse the returned JSON in your application layer.
 
 ### Authentication
@@ -69,20 +69,23 @@ All skills are strict wrappers that return raw JSON from the Interhuman API.
 Authorization: Bearer YOUR_API_KEY
 ```
 
+Keep API keys on the server. For browser clients, mint a short-lived [client token](https://docs.interhuman.ai/api-reference/client-tokens) server-side.
+
 ### Upload analyze essentials
 
-- `multipart/form-data` with required field `file`
-- Optional `include[]`: `conversation_quality_overall`, `conversation_quality_timeline`
-- Response always includes `signals` and `engagement_state`
-- `conversation_quality` is included when requested via `include[]`
+- `POST /v2/upload/analyze` with `multipart/form-data` and required field `file`; it returns a job
+- Poll `GET /v2/upload/jobs/{job_id}` until the job finishes
+- The skills use `inter-2`. The API also offers `inter-2-audio` (audio-only) and `inter-2-deep` (video, with reasoning per window; upload jobs only)
+- The completed job's `result` holds `duration_seconds`, `window_seconds` and `windows[]`, each window with its `signals` and `engagement_status`; a whole-file `signals` list and `conversation_quality` are included when requested via `include[]`
+- Full reference: [Upload analyze](https://docs.interhuman.ai/api-reference/upload-analyze) and [Upload jobs](https://docs.interhuman.ai/api-reference/upload-jobs)
 
 ### Stream analyze essentials
 
-- WebSocket URL: `wss://api.interhuman.ai/v1/stream/analyze`
-- Send binary video segments (min 3s, max 32 MB each) and optional JSON session config (`include`, `goal_dimensions`)
-- Server emits typed envelopes: `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `error`
-- Auth: `Authorization: Bearer YOUR_API_KEY` or `Sec-WebSocket-Protocol: YOUR_API_KEY`
-- Realtime errors use the same `error_id` / `correlation_id` format — see [error handling](https://docs.interhuman.ai/api-reference/error-handling) (e.g. `ih6001`–`ih6006`)
+- WebSocket URL: `wss://api.interhuman.ai/v2/stream/analyze`
+- Auth: `Authorization: Bearer YOUR_API_KEY`, or the `access_token` subprotocol where headers can't be set
+- With the SDKs, select the v2 API version explicitly
+- Stream errors use the same `error_id` / `correlation_id` format. See [error handling](https://docs.interhuman.ai/api-reference/error-handling)
+- Full reference: [Stream analyze](https://docs.interhuman.ai/api-reference/stream-analyze)
 
 ## Issues
 

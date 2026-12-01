@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve the Interhuman Signals API. This repository is for **public feedback** — bugs, features, documentation, and Inter-1 signal quality — not for submitting proprietary integration code.
+Thank you for helping improve the Interhuman Signals API. This repository is for **public feedback** — bugs, features, documentation, and Inter-2 signal quality — not for submitting proprietary integration code.
 
 ## Before you open an issue
 
@@ -15,7 +15,7 @@ Thank you for helping improve the Interhuman Signals API. This repository is for
 | Bug Report | [New bug report](https://github.com/InterhumanAI/interhuman-ai-api/issues/new?template=bug_report.yml) |
 | Feature Request | [New feature request](https://github.com/InterhumanAI/interhuman-ai-api/issues/new?template=feature_request.yml) |
 | Documentation | [New docs issue](https://github.com/InterhumanAI/interhuman-ai-api/issues/new?template=documentation.yml) |
-| Signal feedback (Inter-1) | [New signal feedback](https://github.com/InterhumanAI/interhuman-ai-api/issues/new?template=signal_feedback.yml) |
+| Signal feedback (Inter-2 models) | [New signal feedback](https://github.com/InterhumanAI/interhuman-ai-api/issues/new?template=signal_feedback.yml) |
 
 Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`, `documentation.yml`, `signal_feedback.yml`, plus `config.yml` for contact links).
 
@@ -23,18 +23,20 @@ Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`
 
 ### API bugs
 
-- **Endpoint** (e.g. `POST /v1/upload/analyze`, WebSocket realtime)
+- **Endpoint** (e.g. `POST /v2/upload/analyze`, `GET /v2/upload/jobs/{job_id}`, `WS /v2/stream/analyze`)
+- **Model** (`inter-2`, `inter-2-audio`, or `inter-2-deep`) and **SDK and version** (`@interhumanai/sdk`, `interhumanai`), if used
 - **Expected vs actual behavior**
 - **`error_id` and `correlation_id`** from error responses ([error handling](https://docs.interhuman.ai/api-reference/error-handling))
 - **Approximate timestamp and timezone** of the request
 - **HTTP status code** or WebSocket close reason, if applicable
 - **Minimal reproduction steps** — curl, code snippet, or SDK call (redact secrets)
 
-### Signal feedback (Inter-1)
+### Signal feedback (Inter-2 models)
 
-- **Signal type** (e.g. frustration, hesitation) and time range in the video
+- **Model** (Inter-2, Inter-2 Audio, or Inter-2 Deep)
+- **Signal type** (e.g. frustration, hesitation) and time range in the recording
 - **Why the detection seems wrong** — reference observable cues when possible
-- **Video context** — language, number of speakers, setting (do not upload identifiable footage in public issues)
+- **Recording context** — language, number of speakers, setting (do not upload identifiable footage in public issues)
 
 ### Feature requests
 
@@ -44,7 +46,7 @@ Source files: `.github/ISSUE_TEMPLATE/` (`bug_report.yml`, `feature_request.yml`
 
 ## What not to include
 
-- API keys, `key_secret`, or bearer tokens
+- API keys, client tokens, or other bearer tokens
 - Full video files or audio containing identifiable individuals
 - Customer PII or internal production payloads
 
@@ -58,8 +60,8 @@ Documentation is hosted at [docs.interhuman.ai](https://docs.interhuman.ai). Use
 
 Skills for coding agents are maintained in [InterhumanAI/skills](https://github.com/InterhumanAI/skills):
 
-- `interhuman-post-processing` — `POST /v1/upload/analyze`
-- `interhuman-stream-analyze` — `wss://api.interhuman.ai/v1/stream/analyze`
+- `interhuman-post-processing` — `POST /v2/upload/analyze`, then `GET /v2/upload/jobs/{job_id}`
+- `interhuman-stream-analyze` — `wss://api.interhuman.ai/v2/stream/analyze`
 
 Open issues there for skill-specific bugs; use this repo for API and platform behavior.
 
