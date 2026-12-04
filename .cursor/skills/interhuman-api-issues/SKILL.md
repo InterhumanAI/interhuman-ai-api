@@ -63,7 +63,7 @@ HTTP errors carry these fields:
 }
 ```
 
-On the stream, errors arrive as an `error` envelope with the code in `data.code` and the session's `correlation_id`. A credential that fails at connect is refused before the WebSocket opens, with HTTP `403` on the upgrade and no error envelope. A missing scope (`ih2003`) is refused after the handshake, with an error envelope and close code `4003`. A client that authenticates with the `access_token` subprotocol may see only close code `1006` or a transport error.
+On the stream, errors arrive as an `error` envelope with the code in `data.code` and the session's `correlation_id`. A credential that fails at connect is refused before the WebSocket opens, with HTTP `403` on the upgrade and no error envelope. A missing scope (`ih2003`) is refused after the handshake, with an error envelope and close code `4003`, whether the client sends the credential as a header or as the `access_token` subprotocol.
 
 Always ask for `error_id`, `correlation_id`, endpoint, model, and timestamp when helping debug. For a failed upload job, ask for the `job_id` and the job's `error`. An `inter-2-deep` job can complete while one of its sections (such as `result.transcript`) has `status: "failed"` with its own `error`, so ask about each section the user requested. Never ask users to paste API keys or client tokens in public issues.
 
