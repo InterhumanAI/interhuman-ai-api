@@ -69,7 +69,7 @@ Always ask for `error_id`, `correlation_id`, endpoint, model, and timestamp when
 
 ## Primary endpoints
 
-**Upload:** `POST /v2/upload/analyze` — multipart `file`, `model`, optional `include[]`. It answers `202` with a job (or `200` with the finished job when `wait_seconds` is set). Read the job with `GET /v2/upload/jobs/{job_id}` until its `status` is `completed` or `failed`. A completed job's `result` holds `windows[]`, each with its `signals` and `engagement_status`, plus a whole-file `signals` list and `conversation_quality` when requested via `include[]`.
+**Upload:** `POST /v2/upload/analyze` — multipart `file`, optional `model` (`inter-2` when left out), optional `include[]`. It answers `202` with a job (or `200` with the finished job when `wait_seconds` is set). Read the job with `GET /v2/upload/jobs/{job_id}` until its `status` is `completed` or `failed`. A completed job's `result` holds `windows[]`, each with its `signals` and `engagement_status`, plus a whole-file `signals` list and `conversation_quality` when requested via `include[]`.
 
 **Stream:** `WS /v2/stream/analyze` (`wss://api.interhuman.ai/v2/stream/analyze`) — one continuous WebM or fragmented-MP4 stream (or raw PCM for `inter-2-audio` once the session config declares `audio_format`). Name the model with the `model` query parameter or in a JSON session config sent before the first media frame. Server emits envelopes such as `session.ready`, `signal.detected`, `engagement.updated`, `conversation_quality.updated`, `session.ended`, and `error`. Stream session errors use `ih6001`–`ih6011`; see error handling for each.
 
