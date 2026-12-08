@@ -46,7 +46,7 @@ Interhuman publishes [Agent Skills](https://docs.interhuman.ai/how-to/agent-skil
 npx skills add InterhumanAI/skills
 ```
 
-Available skills: `interhuman-post-processing` (v2 upload job) and `interhuman-stream-analyze` (v2 WebSocket stream). Both prefer the first-party SDKs. See [`skills/README.md`](./skills/README.md) for install options and the recommended workflow. Source: [github.com/InterhumanAI/skills](https://github.com/InterhumanAI/skills).
+Available skills: `interhuman-post-processing` (v2 upload job) and `interhuman-stream-analyze` (v2 WebSocket stream). Both prefer the first-party SDKs. See [`skills/README.md`](./skills/README.md) for install options. Source: [github.com/InterhumanAI/skills](https://github.com/InterhumanAI/skills).
 
 ## Reporting issues
 
