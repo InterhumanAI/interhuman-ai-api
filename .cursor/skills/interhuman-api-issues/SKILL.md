@@ -35,7 +35,7 @@ This repository is the **public issue tracker** for the Interhuman Signals API â
 
 Three Inter-2 models are available:
 
-- **Inter-2** (`inter-2`) reads video: picture and sound together. It is the default on the stream; upload requests must name a model.
+- **Inter-2** (`inter-2`) reads video: picture and sound together. It is the default on both the stream and upload jobs when a request names no model.
 - **Inter-2 Audio** (`inter-2-audio`) reads audio-only recordings.
 - **Inter-2 Deep** (`inter-2-deep`) reads video like Inter-2 and adds its reasoning for every window. It runs on upload jobs only, not on the stream.
 
